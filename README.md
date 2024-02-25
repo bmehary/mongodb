@@ -1,29 +1,46 @@
 # README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Mongo DB example container for testing
 
-### What is this repository for? ###
+### Websites
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+#### Query Documents
+https://www.mongodb.com/docs/manual/tutorial/query-documents/
 
-### How do I get set up? ###
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+### Commands
 
-### Contribution guidelines ###
+#### Launch interactive bash
+`
+docker run --rm -it --net=host mongo bash
+`
 
-* Writing tests
-* Code review
-* Other guidelines
+#### Launch `mongosh` session
 
-### Who do I talk to? ###
+`
+mongosh -u mongo -p password
+`
+### Mongo Commands
 
-* Repo owner or admin
-* Other community or team contact
+#### Show databases
+`show dbs`
+
+#### Show collections
+`show collections`
+
+#### Set active database
+`use <db>`
+
+#### Select all docs in collection
+`db.inventory.find( {} )`
+
+#### Insert Many (dummy data)
+```
+db.inventory.insertMany([
+   { item: "journal", qty: 25, size: { h: 14, w: 21, uom: "cm" }, status: "A" },
+   { item: "notebook", qty: 50, size: { h: 8.5, w: 11, uom: "in" }, status: "A" },
+   { item: "paper", qty: 100, size: { h: 8.5, w: 11, uom: "in" }, status: "D" },
+   { item: "planner", qty: 75, size: { h: 22.85, w: 30, uom: "cm" }, status: "D" },
+   { item: "postcard", qty: 45, size: { h: 10, w: 15.25, uom: "cm" }, status: "A" }
+]);
+```
