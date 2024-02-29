@@ -4,6 +4,9 @@ Mongo DB example container for testing
 
 ### Websites
 
+#### Mongo Express 
+http://localhost:8081
+
 #### Query Documents
 https://www.mongodb.com/docs/manual/tutorial/query-documents/
 
